@@ -1,0 +1,6 @@
+name = "caprimax-ia"
+main = "index.js"
+compatibility_date = "2026-11-21"
+
+[ai]
+binding = "AI"

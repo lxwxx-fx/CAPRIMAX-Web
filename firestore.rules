@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// CAPRIMAX — cada usuario accede solo a su propio nodo.
+// Estructura:
+//   users/{uid}                          → perfil
+//   users/{uid}/{coleccion}/{docId}      → animals, reproduction, embryos,
+//                                          milk, health, inventory, finance
+//   users/{uid}/settings/preferences     → preferencias (precio del litro)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Datos operativos del hato: cualquier subcolección del propio usuario
+      match /{coleccion}/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Cualquier otra ruta queda cerrada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

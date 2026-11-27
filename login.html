@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>Ingreso a Plataforma CAPRIMAX | Monitoreo Caprino de Precisión</title>
+  <meta name="description"
+    content="Acceso a la plataforma de monitoreo caprino de precisión CAPRIMAX. Telemetría en tiempo real, analítica AIoT y gestión de hato.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/CAPRIMAX_NOFONDO.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* Specific Login Page Styles */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      position: relative;
+      background: var(--color-bg-base);
+    }
+
+    .login-bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(135deg, rgba(250, 249, 245, 0.92) 0%, rgba(243, 241, 234, 0.95) 100%), url('img/hero_farm_bg.png');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      border: var(--border-gold);
+      box-shadow: 0 20px 50px rgba(42, 43, 45, 0.12);
+      padding: 44px 36px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .login-logo {
+      height: 72px;
+      width: auto;
+      margin: 0 auto 16px auto;
+    }
+
+    .login-title {
+      font-size: 1.6rem;
+      color: var(--color-charcoal-dark);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 0.92rem;
+      color: var(--color-charcoal-light);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: var(--color-gold-dark);
+      pointer-events: none;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 14px 16px 14px 48px;
+      border: 1px solid rgba(201, 158, 102, 0.3);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      font-family: var(--font-family);
+      font-size: 0.95rem;
+      color: var(--color-charcoal-dark);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .login-input:focus {
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 0 3px rgba(201, 158, 102, 0.18);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-charcoal-light);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .password-toggle:hover {
+      color: var(--color-charcoal-dark);
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--color-charcoal-medium);
+    }
+
+    .forgot-link {
+      color: var(--color-gold-dark);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .login-footer-text {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(201, 158, 102, 0.15);
+      font-size: 0.88rem;
+    }
+
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-charcoal-medium);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .back-home-link:hover {
+      color: var(--color-gold-dark);
+    }
+
+    .security-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--color-charcoal-light);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+
+<body class="bg-linen-pattern">
+
+  <div class="login-wrapper">
+    <div class="login-bg-overlay"></div>
+
+    <div class="login-card fade-in-up visible">
+      <div class="login-header">
+        <a href="index.html">
+          <img src="img/CAPRIMAX_NOFONDO.png" alt="CAPRIMAX Monitoreo Caprino" class="login-logo">
+        </a>
+        <h1 class="login-title">Plataforma de Control</h1>
+        <p class="login-subtitle">Ingrese sus credenciales corporativas para acceder al sistema de monitoreo AIoT
+          caprino.</p>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Correo Electrónico / Usuario</label>
+          <div class="input-with-icon">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <input type="email" id="loginEmail" class="login-input" placeholder="usuario@empresa.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Contraseña</label>
+          <div class="input-with-icon">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="loginPassword" class="login-input" placeholder="••••••••••••" required>
+            <button type="button" id="togglePasswordBtn" class="password-toggle"
+              aria-label="Mostrar u ocultar contraseña">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe" style="accent-color: var(--color-gold-primary);">
+            <span>Recordarme en este equipo</span>
+          </label>
+          <a href="forgot_password.html" class="forgot-link">¿Olvidó su contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px; margin-top: 8px;">
+          Ingresar a la Plataforma
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <div class="security-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Conexión Segura Encriptada SSL (AIoT Cloud Gate)
+        </div>
+
+        <div style="text-align: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(201, 158, 102, 0.15);">
+          <span style="font-size: 0.88rem; color: var(--color-charcoal-medium);">¿Aún no tiene una cuenta de usuario?</span>
+          <a href="register.html" class="btn btn-secondary" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 0.9rem;">
+            Registrarse en la Plataforma
+          </a>
+        </div>
+      </form>
+
+      <div class="login-footer-text">
+        <a href="index.html" class="back-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Volver al sitio principal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Feedback -->
+  <div id="toastNotification" class="toast-notification">
+    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span id="toastMessage">Iniciando sesión...</span>
+  </div>
+
+  <!-- Firebase SDK Compatibility Libraries -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <!-- CAPRIMAX Firebase Gateway -->
+  <script src="js/firebase-config.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      const passwordInput = document.getElementById('loginPassword');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const toast = document.getElementById('toastNotification');
+      const toastMessage = document.getElementById('toastMessage');
+
+      // Check if already logged in
+      if (window.CaprimaxFirebase && window.CaprimaxFirebase.currentUser) {
+        showToast(`Sesión activa detectada (${CaprimaxFirebase.currentUser.email}). Redirigiendo a la plataforma...`, 'success');
+        setTimeout(() => {
+          window.location.href = 'platform.html';
+        }, 1200);
+      }
+
+      // Toggle password visibility
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput.setAttribute('type', type);
+        });
+      }
+
+      // Form submission handling with Firebase Auth & Firestore
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('loginEmail').value.trim();
+          const password = passwordInput.value.trim();
+
+          if (!email || !password) {
+            showToast('Por favor, ingrese su correo electrónico y contraseña.', 'warning');
+            return;
+          }
+
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const originalContent = submitBtn.innerHTML;
+
+          submitBtn.innerHTML = `
+            <svg class="btn-icon spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+              <path d="M12 2 a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+            </svg>
+            Autenticando en Firebase Cloud...
+          `;
+          submitBtn.disabled = true;
+
+          try {
+            const res = await window.CaprimaxFirebase.login(email, password);
+            if (res.success) {
+              showToast(`¡Bienvenido! Sesión iniciada para ${res.user.name || email}. Abriendo plataforma...`, 'success');
+              setTimeout(() => {
+                window.location.href = 'platform.html';
+              }, 1200);
+            } else {
+              submitBtn.innerHTML = originalContent;
+              submitBtn.disabled = false;
+              showToast(res.message || 'Error de autenticación. Verifique sus credenciales.', 'warning');
+            }
+          } catch (err) {
+            submitBtn.innerHTML = originalContent;
+            submitBtn.disabled = false;
+            showToast('Error al conectar con la pasarela de autenticación.', 'warning');
+          }
+        });
+      }
+
+      function showToast(msg, type = 'success') {
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      }
+    });
+  </script>
+</body>
+
+</html>

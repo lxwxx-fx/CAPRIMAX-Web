@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>Registro de Usuario | CAPRIMAX Monitoreo Caprino de Precisión</title>
+  <meta name="description"
+    content="Cree su cuenta de usuario para acceder a la plataforma de monitoreo caprino de precisión CAPRIMAX.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/CAPRIMAX_NOFONDO.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    /* Specific Register Page Styles */
+    .register-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      position: relative;
+      background: var(--color-bg-base);
+    }
+
+    .register-bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(135deg, rgba(250, 249, 245, 0.92) 0%, rgba(243, 241, 234, 0.95) 100%), url('img/hero_farm_bg.png');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    }
+
+    .register-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 580px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      border: var(--border-gold);
+      box-shadow: 0 20px 50px rgba(42, 43, 45, 0.12);
+      padding: 40px 36px;
+    }
+
+    .register-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .register-logo {
+      height: 64px;
+      width: auto;
+      margin: 0 auto 14px auto;
+    }
+
+    .register-title {
+      font-size: 1.55rem;
+      color: var(--color-charcoal-dark);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .register-subtitle {
+      font-size: 0.9rem;
+      color: var(--color-charcoal-light);
+    }
+
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 576px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--color-gold-dark);
+      pointer-events: none;
+    }
+
+    .register-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border: 1px solid rgba(201, 158, 102, 0.3);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      font-family: var(--font-family);
+      font-size: 0.93rem;
+      color: var(--color-charcoal-dark);
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .register-input:focus {
+      border-color: var(--color-gold-primary);
+      box-shadow: 0 0 0 3px rgba(201, 158, 102, 0.18);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--color-charcoal-light);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .password-toggle:hover {
+      color: var(--color-charcoal-dark);
+    }
+
+    .terms-text {
+      font-size: 0.82rem;
+      color: var(--color-charcoal-light);
+      line-height: 1.4;
+    }
+
+    .terms-text a {
+      color: var(--color-gold-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .terms-text a:hover {
+      text-decoration: underline;
+    }
+
+    .register-footer-text {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(201, 158, 102, 0.15);
+      font-size: 0.88rem;
+    }
+
+    .login-link-highlight {
+      color: var(--color-gold-dark);
+      font-weight: 700;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .login-link-highlight:hover {
+      text-decoration: underline;
+    }
+
+    .security-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--color-charcoal-light);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body class="bg-linen-pattern">
+
+  <div class="register-wrapper">
+    <div class="register-bg-overlay"></div>
+
+    <div class="register-card fade-in-up visible">
+      <div class="register-header">
+        <a href="index.html">
+          <img src="img/CAPRIMAX_NOFONDO.png" alt="CAPRIMAX Monitoreo Caprino" class="register-logo">
+        </a>
+        <h1 class="register-title">Registro de Usuario</h1>
+        <p class="register-subtitle">Complete la información para crear la cuenta de acceso al sistema CAPRIMAX.</p>
+      </div>
+
+      <form id="registerForm" class="register-form" novalidate>
+        <!-- Row 1: Nombre & Apellido -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="regFirstName" class="form-label">Nombre *</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="regFirstName" class="register-input" placeholder="Ej. Juan" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regLastName" class="form-label">Apellido *</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input type="text" id="regLastName" class="register-input" placeholder="Ej. Pérez" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Empresa & Número Telefónico -->
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="regCompany" class="form-label">Empresa / Explotación *</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18"></path>
+                <path d="M9 8h1"></path>
+                <path d="M9 12h1"></path>
+                <path d="M9 16h1"></path>
+                <path d="M14 8h1"></path>
+                <path d="M14 12h1"></path>
+                <path d="M14 16h1"></path>
+                <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
+              </svg>
+              <input type="text" id="regCompany" class="register-input" placeholder="Ej. Caprinos del Sur S.A." required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone" class="form-label">Número Telefónico *</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <input type="tel" id="regPhone" class="register-input" placeholder="+51 950 254 106" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Correo Electrónico -->
+        <div class="form-group">
+          <label for="regEmail" class="form-label">Correo Electrónico *</label>
+          <div class="input-with-icon">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input type="email" id="regEmail" class="register-input" placeholder="juan.perez@empresa.com" required>
+          </div>
+        </div>
+
+        <!-- Row 4: Contraseña -->
+        <div class="form-group">
+          <label for="regPassword" class="form-label">Contraseña *</label>
+          <div class="input-with-icon">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <input type="password" id="regPassword" class="register-input" placeholder="Crear contraseña (mínimo 8 caracteres)" required>
+            <button type="button" id="toggleRegPasswordBtn" class="password-toggle" aria-label="Mostrar u ocultar contraseña">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Terms checkbox -->
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-top: 4px;">
+          <input type="checkbox" id="acceptTerms" style="accent-color: var(--color-gold-primary); margin-top: 3px;" required>
+          <label for="acceptTerms" class="terms-text">
+            Acepto las <a href="#">Políticas de Privacidad</a> y los <a href="#">Términos de Servicio</a> de la plataforma CAPRIMAX.
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; margin-top: 6px;">
+          Crear Cuenta & Registrarse
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <div class="security-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D32" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Protección de Datos & Encriptación SSL 256-bit
+        </div>
+      </form>
+
+      <div class="register-footer-text">
+        <span>¿Ya tiene una cuenta?</span>
+        <a href="login.html" class="login-link-highlight">Iniciar Sesión</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Feedback -->
+  <div id="toastNotification" class="toast-notification">
+    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span id="toastMessage">Procesando registro...</span>
+  </div>
+
+  <!-- Firebase SDK Compatibility Libraries -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <!-- CAPRIMAX Firebase Gateway -->
+  <script src="js/firebase-config.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registerForm');
+      const passwordInput = document.getElementById('regPassword');
+      const togglePasswordBtn = document.getElementById('toggleRegPasswordBtn');
+      const toast = document.getElementById('toastNotification');
+      const toastMessage = document.getElementById('toastMessage');
+
+      // Toggle password visibility
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput.setAttribute('type', type);
+        });
+      }
+
+      // Form submission via Firebase Auth & Firestore
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const firstName = document.getElementById('regFirstName').value.trim();
+          const lastName = document.getElementById('regLastName').value.trim();
+          const company = document.getElementById('regCompany').value.trim();
+          const phone = document.getElementById('regPhone').value.trim();
+          const email = document.getElementById('regEmail').value.trim();
+          const password = passwordInput.value.trim();
+          const terms = document.getElementById('acceptTerms').checked;
+
+          if (!firstName || !lastName || !company || !phone || !email || !password) {
+            showToast('Por favor, complete todos los campos obligatorios del registro.', 'warning');
+            return;
+          }
+
+          if (!terms) {
+            showToast('Debe aceptar los términos de servicio para registrarse.', 'warning');
+            return;
+          }
+
+          if (password.length < 6) {
+            showToast('La contraseña debe tener al menos 6 caracteres.', 'warning');
+            return;
+          }
+
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const originalContent = submitBtn.innerHTML;
+
+          submitBtn.innerHTML = `
+            <svg class="btn-icon spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+              <path d="M12 2 a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+            </svg>
+            Creando Perfil en Firestore...
+          `;
+          submitBtn.disabled = true;
+
+          try {
+            const res = await window.CaprimaxFirebase.register({
+              firstName, lastName, company, phone, email, password
+            });
+
+            if (res.success) {
+              showToast(`¡Usuario ${firstName} ${lastName} registrado con éxito en Firestore! Redirigiendo al ingreso...`, 'success');
+              setTimeout(() => {
+                window.location.href = 'login.html';
+              }, 1800);
+            } else {
+              submitBtn.innerHTML = originalContent;
+              submitBtn.disabled = false;
+              showToast(res.message || 'Error al registrar el usuario.', 'warning');
+            }
+          } catch (err) {
+            submitBtn.innerHTML = originalContent;
+            submitBtn.disabled = false;
+            showToast('Error al conectar con la base de datos Firestore.', 'warning');
+          }
+        });
+      }
+
+      function showToast(msg, type = 'success') {
+        if (!toast || !toastMessage) return;
+        toastMessage.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      }
+    });
+  </script>
+</body>
+
+</html>
+

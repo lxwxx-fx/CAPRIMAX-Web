@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://caprimax-by-dc.web.app/sitemap.xml

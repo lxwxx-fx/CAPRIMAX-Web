@@ -1,0 +1,19 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "**/.*",
+      "**/.*/**",
+      "**/node_modules/**",
+      "worker/**",
+      "documentacion/**",
+      "*.exe",
+      "**/*.exe"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
