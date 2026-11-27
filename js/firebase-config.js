@@ -1,19 +1,35 @@
 /**
  * CAPRIMAX - Monitoreo Caprino de Precisión
  * Firebase Architecture & Initialization (Auth, Firestore & Realtime Database)
+ *
+ * The real project values live in js/firebase-config.local.js, which is ignored by Git.
+ * Copy js/firebase-config.example.js to js/firebase-config.local.js and fill it locally.
  */
 
-// Firebase Project Configuration Credentials
-const firebaseConfig = {
-  apiKey: "AIzaSyCZX0LG7Jzn9nTUY0EmVM0Crpcv0eBDiL8",
-  authDomain: "caprimax-by-dc.firebaseapp.com",
-  databaseURL: "https://caprimax-by-dc-default-rtdb.firebaseio.com/",
-  projectId: "caprimax-by-dc",
-  storageBucket: "caprimax-by-dc.firebasestorage.app",
-  messagingSenderId: "730291962321",
-  appId: "1:730291962321:web:7e99af2b294b3695d7e0f0",
-  measurementId: "G-N5LNSDFFW4"
+// Safe defaults committed to the repository. Do not put real credentials here.
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  databaseURL: "https://TU_PROYECTO-default-rtdb.firebaseio.com/",
+  projectId: "TU_PROYECTO",
+  storageBucket: "TU_PROYECTO.firebasestorage.app",
+  messagingSenderId: "TU_MESSAGING_SENDER_ID",
+  appId: "TU_APP_ID",
+  measurementId: "TU_MEASUREMENT_ID"
 };
+
+// Optional local override loaded before this file in the HTML pages.
+const firebaseConfig = Object.assign(
+  {},
+  DEFAULT_FIREBASE_CONFIG,
+  window.CaprimaxFirebaseLocalConfig || {}
+);
+
+// True only when a real local override was loaded. Placeholder values keep
+// fresh clones in the offline engine instead of failing against Firebase.
+function hasLocalFirebaseConfig() {
+  return !!firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf('TU_') !== 0;
+}
 
 // Application State & Helper Service
 const CaprimaxFirebase = {
@@ -38,8 +54,8 @@ const CaprimaxFirebase = {
       }
     }
 
-    // Check if Firebase global object is present from scripts
-    if (window.firebase && window.firebase.initializeApp) {
+    // Check that a real local config was loaded and the Firebase SDK is present.
+    if (hasLocalFirebaseConfig() && window.firebase && window.firebase.initializeApp) {
       try {
         if (!window.firebase.apps.length) {
           window.firebase.initializeApp(firebaseConfig);
@@ -54,7 +70,7 @@ const CaprimaxFirebase = {
         this.isLiveFirebaseAvailable = false;
       }
     } else {
-      console.info("ℹ️ Running in resilient CAPRIMAX AIoT Local Engine (Firebase SDK scripts missing).");
+      console.info("ℹ️ Running in resilient CAPRIMAX AIoT Local Engine (no local Firebase config or SDK scripts available).");
     }
   },
 
